@@ -3,6 +3,7 @@
 import os
 import base64
 import json
+import io
 from typing import List, Dict, Any
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -14,7 +15,6 @@ load_dotenv()
 # ------------------ Helper: Convert image to base64 ------------------
 def encode_image_to_base64(img: Image) -> str:
     """Encode a PIL Image object to base64 (PNG format)."""
-    import io
     buffer = io.BytesIO()
     img.save(buffer, format="PNG")
     return base64.b64encode(buffer.getvalue()).decode("utf-8")
